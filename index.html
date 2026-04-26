@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W12 || Battle Ready Tool Pack</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        /* Mobile-first typography */
+        h1 {
+            font-size: clamp(1.75rem, 5vw, 3rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3.5vw, 2rem);
+            line-height: 1.3;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: clamp(1rem, 2.5vw, 1.125rem);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        /* Container with better mobile spacing */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(1rem, 4vw, 2rem);
+        }
+
+        /* Header urgency banner */
+        .urgency-banner {
+            background: #d32f2f;
+            color: white;
+            text-align: center;
+            padding: clamp(1rem, 3vw, 1.5rem);
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            font-weight: 600;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
+        }
+
+        .hero h1 {
+            color: #1a1a1a;
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        /* Rating badge */
+        .rating {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f5f5f5;
+            padding: clamp(0.75rem, 2vw, 1rem);
+            border-radius: 8px;
+            margin: clamp(1rem, 3vw, 2rem) 0;
+        }
+
+        .stars {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: #ffc107;
+        }
+
+        .rating-text {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            color: #666;
+        }
+
+        /* Product sections */
+        .product-section {
+            background: #f9f9f9;
+            padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+            margin: clamp(2rem, 4vw, 3rem) 0;
+            border-radius: 12px;
+        }
+
+        .product-section h2 {
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .product-section p {
+            max-width: 800px;
+            margin: 0 auto clamp(1rem, 3vw, 1.5rem);
+            text-align: center;
+        }
+
+        /* Features list */
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: clamp(2rem, 4vw, 3rem) 0;
+        }
+
+        .features li {
+            padding: clamp(1rem, 3vw, 1.5rem);
+            margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .features li strong {
+            display: block;
+            font-size: clamp(1.1rem, 2.75vw, 1.25rem);
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: clamp(2rem, 5vw, 3rem) 0;
+        }
+
+        .testimonial {
+            background: white;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            margin-bottom: clamp(1.25rem, 3vw, 1.5rem);
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-stars {
+            color: #ffc107;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .testimonial h4 {
+            color: #1a1a1a;
+            margin-bottom: clamp(0.5rem, 2vw, 0.75rem);
+        }
+
+        .testimonial p {
+            color: #555;
+            font-size: clamp(0.95rem, 2.25vw, 1.05rem);
+        }
+
+        /* FAQ */
+        .faq {
+            padding: clamp(2rem, 5vw, 3rem) 0;
+        }
+
+        .faq-item {
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        .faq-answer {
+            color: #555;
+            padding-left: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: clamp(0.9rem, 2.25vw, 1rem);
+            margin-bottom: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        footer a {
+            color: #ffc107;
+            text-decoration: none;
+            margin: 0 clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .footer-links {
+            margin-top: clamp(1.5rem, 3vw, 2rem);
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+        }
+
+        /* Improve touch targets on mobile */
+        @media (max-width: 768px) {
+            a, button {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="urgency-banner">
+        ATTENTION: Due To Extremely High Demand This Offer Is Only Locked In For The Next 10 Minutes.
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <h1>The Modular Tool Bag That Won't Quit When It Counts</h1>
+            
+            <div class="rating">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <div class="rating-text">Rated 4.8/5 By 1,000+ Customers</div>
+            </div>
+        </section>
+
+        <section class="product-section">
+            <h2>Patriot Pen</h2>
+            <h3>Looks Like a Pen. Hits Like Steel.</h3>
+            <p>The Patriot Pen is the self-defense tool that fits in your pocket but packs a punch when you need it most.</p>
+            <p>The everyday carry tool that could save your life. Discreet. Durable. Designed for real threats.</p>
+        </section>
+
+        <section class="product-section">
+            <h2>Battle Ready Tool Pack</h2>
+            <p>Meet the Battle Ready Tool Pack, a MOLLE‑compatible, modular, hard‑use tool bag engineered for real‑world abuse, not weekend cosplay. Built with reinforced zippers and stress‑point stitching, a structured base that won't flop, and mil‑style nylon you can trust.</p>
+            <p>It's the tool vault you carry. Designed for preppers, trades/DIY, range days, vehicle kits, and field repairs—where failure isn't an option and organization is non‑negotiable</p>
+        </section>
+
+        <section>
+            <h2>Why Use Battle Ready Tool Pack?</h2>
+            <ul class="features">
+                <li>
+                    <strong>Zippers that won't fail when you need them:</strong>
+                    Built with military-grade YKK hardware tested to 10,000+ cycles - So your gear stays secure even when everything goes wrong.
+                </li>
+                <li>
+                    <strong>Adapts to any situation you face:</strong>
+                    True MOLLE compatibility lets you change your setup in seconds - So whether it's work, range time, or emergency prep, you're always ready.
+                </li>
+                <li>
+                    <strong>Find your tools instantly under pressure:</strong>
+                    Structured design keeps everything organized even when half-empty - So you grab what you need without digging through chaos.
+                </li>
+                <li>
+                    <strong>Outlasts every other bag you've owned:</strong>
+                    Combat-grade 1000D Cordura survives what kills cheap gear - So you buy once and trust it for life.
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Finally – Organization that actually works under Pressure</h2>
+        </section>
+
+        <section class="testimonials">
+            <h2>Here's What the Outdoor Enthusiasts Are Saying</h2>
+            
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>Perfect EDC bag</h4>
+                <p>This is the perfect bag to hold all my EDC equipment. I appreciate all the pockets and elastic hold downs. There is room for everything I need to carry and then some. Very well made, great quality and made to last for years.</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>Good quality</h4>
+                <p>Decent size. Built pretty tough. The zippers seem to be of good construction.</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>Perfect for my daily needs</h4>
+                <p>Very well made, fits everything I could possibly need for day to day activities. And the molle straps make it the perfect companion for my 5.11 backpack. I did replace the cord with some microcord and microclips. Over all 10/10</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>Decent quality, does the job</h4>
+                <p>I needed something to hold some small entry tools in an organized way but wouldn't be bulky when storing as I don't use them much. It holds everything I needed and doesn't feel like it's going to fall apart even though it's pretty much maxed out. I have a lot of different brands of these organizers from EDC pouches and trauma kits. This one is up there in quality, highly recommend!</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>Great!</h4>
+                <p>Strong and perfectly holds all my range tools.</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>So cool</h4>
+                <p>Great idea for back of your bag so you can get to your tools</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>Excellent tool pouch</h4>
+                <p>This makes an excellent tool pouch for all your shooting bench needs. I have it attached to the molle system on my bag and everything is easy to get to and well organized.</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>Good little tactical bag</h4>
+                <p>This item is pretty decent I loaded it with all my EDC gear and it keeps it organized which I like. It is sturdy and handy I actually need a couple more because I have more gear.</p>
+            </div>
+
+            <div class="testimonial">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <h4>It's a must have</h4>
+                <p>It's great for tools and it makes a great Med's travel bag..! I got a few just for that, my friends are looking to get a few also. When they saw the way I have my EDC BAG..!</p>
+            </div>
+        </section>
+
+        <section class="faq">
+            <h2>Here's What Others Have Asked</h2>
+
+            <div class="faq-item">
+                <p class="faq-question">How do I know this won't fall apart like my last "tactical" bag?</p>
+                <p class="faq-answer">Because it's built to the same standards as military-issue gear, using genuine mil-spec materials and construction methods. While cheap knockoffs use plastic zippers and thin nylon, we use YKK zippers rated for 10,000+ cycles and 1000D Cordura that's proven in combat. Plus, it comes with our no-questions-asked replacement guarantee.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-question">Will this actually work with my existing MOLLE setup?</p>
+                <p class="faq-answer">Absolutely. Our MOLLE webbing follows exact military specifications for spacing and strength. If your current pouches and accessories are genuine MOLLE-compatible (not cheap imitations), they'll integrate perfectly. We've tested it with gear from all major tactical brands.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-question">Is this overkill for someone who just needs a good tool bag for work?</p>
+                <p class="faq-answer">Not at all. The same features that make this bag combat-ready make it perfect for demanding work environments. Reinforced construction means it won't fail when loaded with heavy tools. Modular organization means you can set it up exactly for your trade. Many of our customers are electricians, mechanics, and contractors who need reliable gear that performs every day.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-question">What if it's too big/small for my needs?</p>
+                <p class="faq-answer">The modular design adapts to your loadout. Fully expanded, it holds a complete tool kit or substantial survival gear. With fewer pouches attached, it works perfectly as a compact EDC organizer or range bag. The structured frame maintains its shape and organization regardless of how much you're carrying.</p>
+            </div>
+
+            <div class="faq-item">
+                <p class="faq-question">How long will this actually last?</p>
+                <p class="faq-answer">Based on our materials and construction, this bag should outlast your career. The 1000D Cordura is the same material used in military rucksacks that survive decades of abuse. Customer feedback shows these bags maintaining their integrity after years of heavy professional use. We're so confident, we back it with a lifetime craftsmanship guarantee.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>2026 © AGOA - All Rights Reserved.</p>
+        <p><strong>Need Help?</strong><br>
+        Email: hello@agoabuyersclub.com<br>
+        Or Call Directly At 267-323-4431</p>
+        <div class="footer-links">
+            <a href="https://usa.patsforamerica.com/privacy-policy">Privacy</a> - 
+            <a href="https://usa.patsforamerica.com/terms-of-service">Terms</a> - 
+            <a href="https://usa.patsforamerica.com/refund">Refunds</a>
+        </div>
+    </footer>
+</body>
+</html>
